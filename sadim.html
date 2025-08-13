@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sadim SlayerZ | Fast & Accurate Data Entry Services</title>
+    <style>
+        /* Reset & Base */
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        a {
+            color: #e94b3c;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        a:hover {
+            color: #d63220;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+            border-radius: 8px;
+        }
+
+        /* Container */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background-color: #222;
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: default;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+        nav ul li {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        nav ul li a {
+            color: white;
+        }
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: #e94b3c;
+            border-bottom: 2px solid #e94b3c;
+            padding-bottom: 4px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #e94b3c 0%, #f88a71 100%);
+            color: white;
+            padding: 100px 0 80px 0;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.5;
+        }
+        .hero .btn-primary {
+            background: white;
+            color: #e94b3c;
+            font-weight: 700;
+            padding: 15px 35px;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(233,75,60,0.3);
+            transition: background 0.3s ease, color 0.3s ease;
+            cursor: pointer;
+            border: none;
+            text-transform: uppercase;
+        }
+        .hero .btn-primary:hover {
+            background: #d63220;
+            color: white;
+            box-shadow: 0 8px 20px rgba(214,50,32,0.65);
+        }
+
+        /* Section Titles */
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #222;
+            position: relative;
+        }
+        section h2::after {
+            content: '';
+            width: 70px;
+            height: 4px;
+            background: #e94b3c;
+            display: block;
+            margin: 8px auto 24px;
+            border-radius: 2px;
+        }
+
+        /* Services Section */
+        #services {
+            background: white;
+            padding: 60px 0 60px 0;
+        }
+        .services-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+            gap: 30px;
+        }
+        .service-item {
+            background: #fff5f3;
+            border-radius: 12px;
+            padding: 30px 25px;
+            box-shadow: 0 2px 10px rgba(233,75,60,0.1);
+            transition: box-shadow 0.3s ease;
+            text-align: center;
+        }
+        .service-item:hover {
+            box-shadow: 0 8px 20px rgba(233,75,60,0.3);
+        }
+        .service-item h3 {
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #e94b3c;
+        }
+        .service-item p {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* Why Choose Me Section */
+        #why-choose {
+            background: #f8f2f0;
+            padding: 60px 0;
+        }
+        #why-choose .container {
+            max-width: 900px;
+            text-align: center;
+        }
+        #why-choose ul {
+            list-style: none;
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+            gap: 20px;
+            padding: 0;
+        }
+        #why-choose li {
+            background: white;
+            padding: 25px 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #333;
+            transition: transform 0.3s ease;
+        }
+        #why-choose li:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(233,75,60,0.12);
+        }
+
+        /* Tools & Skills Section */
+        #tools-skills {
+            padding: 60px 0;
+        }
+        #tools-skills .container {
+            max-width: 950px;
+        }
+        #tools-skills ul {
+            list-style-type: none;
+            padding-left: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        #tools-skills li {
+            background: #e94b3c;
+            padding: 15px 25px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(233,75,60,0.5);
+            transition: background 0.3s ease;
+            cursor: default;
+        }
+        #tools-skills li:hover {
+            background: #d63220;
+        }
+
+        /* Testimonials Section */
+        #testimonials {
+            background: white;
+            padding: 80px 0;
+        }
+        #testimonials .testimonial-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .testimonial {
+            background: #fff5f3;
+            padding: 30px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(233,75,60,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .testimonial p {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 20px;
+            flex-grow: 1;
+            font-size: 1rem;
+            line-height: 1.55;
+        }
+        .testimonial .client-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .testimonial .client-pic {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #e94b3c;
+            color: white;
+            font-weight: 700;
+            font-size: 1.3rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            user-select: none;
+            flex-shrink: 0;
+        }
+        .testimonial .client-name {
+            font-weight: 700;
+            color: #e94b3c;
+            font-size: 1rem;
+        }
+
+        /* Portfolio Section */
+        #portfolio {
+            padding: 60px 0;
+            background: #fafafa;
+        }
+        #portfolio .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .project-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(233,75,60,0.25);
+        }
+        .project-img {
+            flex: 0 0 auto;
+            height: 180px;
+            object-fit: cover;
+        }
+        .project-info {
+            padding: 20px;
+            flex-grow: 1;
+        }
+        .project-info h4 {
+            margin-bottom: 10px;
+            color: #e94b3c;
+            font-weight: 700;
+        }
+        .project-info p {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: white;
+            padding: 80px 0 100px 0;
+        }
+        #contact .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        label {
+            font-weight: 700;
+            color: #333;
+        }
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            resize: vertical;
+        }
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #e94b3c;
+        }
+        textarea {
+            min-height: 120px;
+        }
+        button[type="submit"] {
+            background: #e94b3c;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        button[type="submit"]:hover {
+            background: #d63220;
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 25px 0;
+            font-size: 0.9rem;
+            user-select: none;
+            margin-top: auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            nav ul li {
+                font-size: 0.9rem;
+            }
+            section h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>Sadim SlayerZ</h1>
+        <nav>
+            <ul>
+                <li><a href="#hero" class="active">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#why-choose">Why Choose Me</a></li>
+                <li><a href="#tools-skills">Tools & Skills</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section id="hero" class="hero">
+    <div class="container">
+        <h2>Fast & Accurate Data Entry <br> PDF to Excel/Word <br> Typing in English, Bangla & Japanese</h2>
+        <p>Professional data entry operator with years of experience delivering fast, accurate, and multi-language high-quality results for your projects.</p>
+        <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Order Now / Contact Me</button>
+    </div>
+</section>
+
+<section id="services">
+    <div class="container">
+        <h2>What I Offer</h2>
+        <div class="services-list">
+            <article class="service-item">
+                <h3>Data Entry (Multi-language)</h3>
+                <p>Typing and data entry tasks executed in English, Bangla, and Japanese accurately and efficiently.</p>
+            </article>
+            <article class="service-item">
+                <h3>PDF to Word / Excel</h3>
+                <p>Convert any PDF document into editable Word or Excel formats, preserving formatting and data integrity.</p>
+            </article>
+            <article class="service-item">
+                <h3>Image to Text Typing</h3>
+                <p>Extract typed text from images with accuracy ensuring error-free digital versions for your documents.</p>
+            </article>
+            <article class="service-item">
+                <h3>Copy-Paste & Web Research</h3>
+                <p>Perform copy-paste and comprehensive web research, data collection tasks quickly with high precision.</p>
+            </article>
+            <article class="service-item">
+                <h3>Excel Data Formatting & Cleanup</h3>
+                <p>Neaten, format, and clean your Excel files to professional standards for better usability and presentation.</p>
+            </article>
+            <article class="service-item">
+                <h3>Handwritten Document Typing</h3>
+                <p>Convert handwritten notes and documents into perfectly typed digital text in your language of choice.</p>
+            </article>
+            <article class="service-item">
+                <h3>Translation Typing</h3>
+                <p>Typing and translation between Bangla ↔ English and Japanese ↔ English for diversified projects.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section id="why-choose">
+    <div class="container">
+        <h2>Why Choose Me?</h2>
+        <ul>
+            <li>100% Accuracy Guaranteed</li>
+            <li>Fast Delivery & Express Service Available</li>
+            <li>Multi-Language Typing Expertise</li>
+            <li>Friendly Communication & Unlimited Revisions</li>
+            <li>Years of Professional Experience</li>
+            <li>Reliable and Trustworthy Partner</li>
+        </ul>
+    </div>
+</section>
+
+<section id="tools-skills">
+    <div class="container">
+        <h2>Tools & Skills</h2>
+        <ul>
+            <li>Microsoft Word</li>
+            <li>Microsoft Excel</li>
+            <li>Microsoft PowerPoint</li>
+            <li>Google Sheets & Docs</li>
+            <li>OCR & AI Text Recognition Software</li>
+            <li>Typing Speed: 65+ WPM (English)</li>
+            <li>High Accuracy in Bangla & Japanese Typing</li>
+        </ul>
+    </div>
+</section>
+
+<section id="portfolio">
+    <div class="container">
+        <h2>Portfolio Highlights</h2>
+        <div class="portfolio-grid">
+            <div class="project-card" tabindex="0">
+                <img class="project-img" src="https://via.placeholder.com/400x180?text=PDF+to+Excel+Conversion" alt="PDF to Excel Conversion Project" />
+                <div class="project-info">
+                    <h4>PDF to Excel Conversion</h4>
+                    <p>Converted complex PDFs into clean, well-formatted Excel sheets preserving all formulas and data structure.</p>
+                </div>
+            </div>
+            <div class="project-card" tabindex="0">
+                <img class="project-img" src="https://via.placeholder.com/400x180?text=Multi-language+Typing" alt="Multi-language Typing Project" />
+                <div class="project-info">
+                    <h4>Multi-language Typing</h4>
+                    <p>Delivered Bangla, English, and Japanese typing projects on a tight deadline with 0% errors.</p>
+                </div>
+            </div>
+            <div class="project-card" tabindex="0">
+                <img class="project-img" src="https://via.placeholder.com/400x180?text=Handwritten+Document+Typing" alt="Handwritten Document Typing Project" />
+                <div class="project-info">
+                    <h4>Handwritten Document to Typed Text</h4>
+                    <p>Accurately digitized handwritten notes for academic and business uses across multiple languages.</p>
+                </div>
+            </div>
+            <div class="project-card" tabindex="0">
+                <img class="project-img" src="https://via.placeholder.com/400x180?text=Web+Research+Data+Collection" alt="Web Research Data Collection" />
+                <div class="project-info">
+                    <h4>Web Research & Data Collection</h4>
+                    <p>Efficiently gathered and organized large datasets using advanced web research techniques.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="testimonials">
+    <div class="container">
+        <h2>Client Testimonials</h2>
+        <div class="testimonial-list">
+            <div class="testimonial">
+                <p>"Sadim SlayerZ provided flawless PDF to Excel services with impressive speed and accuracy. Highly recommended!"</p>
+                <div class="client-info">
+                    <div class="client-pic" aria-label="Client A">A</div>
+                    <div class="client-name">Alice M.</div>
+                </div>
+            </div>
+            <div class="testimonial">
+                <p>"The multi-language typing expertise is outstanding. Sadim was patient and delivered exactly as required."</p>
+                <div class="client-info">
+                    <div class="client-pic" aria-label="Client B">B</div>
+                    <div class="client-name">Ben K.</div>
+                </div>
+            </div>
+            <div class="testimonial">
+                <p>"Great communication, reliable service, and superb accuracy on handwritten document digitization."</p>
+                <div class="client-info">
+                    <div class="client-pic" aria-label="Client C">C</div>
+                    <div class="client-name">Chloe R.</div>
+                </div>
+            </div>
+            <div class="testimonial">
+                <p>"I appreciate the fast turnaround and unlimited revisions. Sadim SlayerZ is my go-to data entry operator."</p>
+                <div class="client-info">
+                    <div class="client-pic" aria-label="Client D">D</div>
+                    <div class="client-name">David S.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" aria-label="Contact Sadim SlayerZ">
+    <div class="container">
+        <h2>Contact Me</h2>
+        <form action="#" method="POST" onsubmit="return handleSubmit(event)">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required autocomplete="name" />
+
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="example@mail.com" required autocomplete="email" />
+
+            <label for="service">Service Interested In *</label>
+            <select id="service" name="service" required>
+                <option value="" disabled selected>Select a service</option>
+                <option value="data-entry">Data Entry (Multi-language)</option>
+                <option value="pdf-conversion">PDF to Word / Excel Conversion</option>
+                <option value="image-text">Image to Text Typing</option>
+                <option value="copy-paste">Copy-Paste Tasks</option>
+                <option value="web-research">Web Research & Data Collection</option>
+                <option value="excel-format">Excel Data Formatting & Cleanup</option>
+                <option value="handwritten-typing">Handwritten Document Typing</option>
+                <option value="translation-typing">Translation Typing</option>
+            </select>
+
+            <label for="message">Additional Details / Message</label>
+            <textarea id="message" name="message" placeholder="Tell me more about your project..." rows="5"></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 Sadim SlayerZ. All Rights Reserved.</p>
+</footer>
+
+<script>
+    // Smooth scroll for nav links
+    document.querySelectorAll('nav ul li a').forEach(link => {
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            const targetId = link.getAttribute('href').substring(1);
+            document.getElementById(targetId).scrollIntoView({behavior: 'smooth'});
+            document.querySelectorAll('nav ul li a').forEach(a => a.classList.remove('active'));
+            link.classList.add('active');
+        });
+    });
+
+    // Simple form handler simulation since no backend
+    function handleSubmit(event) {
+        event.preventDefault();
+        alert('Thank you for contacting Sadim SlayerZ! Your message has been received.');
+        event.target.reset();
+        return false;
+    }
+</script>
+
+</body>
+</html>
